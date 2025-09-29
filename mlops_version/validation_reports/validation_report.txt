@@ -1,0 +1,12 @@
+LAPTOP PRICE PREDICTION - MODEL VALIDATION REPORT
+============================================================
+
+MODEL: TunedXGBoost
+------------------------------
+R2 Score: 0.8903
+RMSE: 0.2016
+MAE: 0.1526
+MAPE: 1.68%
+
+BEST MODEL: TunedXGBoost
+Best R2 Score: 0.8903

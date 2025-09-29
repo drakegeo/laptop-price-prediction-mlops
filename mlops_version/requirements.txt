@@ -1,0 +1,57 @@
+# ===========================================
+# LAPTOP PRICE PREDICTION - COMPLETE REQUIREMENTS
+# ===========================================
+
+# Core Data Science Libraries
+pandas==2.0.3
+numpy==1.24.3
+matplotlib>=3.5.0
+seaborn>=0.11.0
+
+# Machine Learning Libraries
+scikit-learn==1.3.0
+xgboost==1.7.6
+
+# Statistical Analysis
+scipy>=1.9.0
+
+# MLflow for experiment tracking and model registry
+mlflow==2.7.1
+
+# FastAPI for model serving and API
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+
+# Data validation
+pandera==0.17.2
+
+# Testing framework
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Code quality and formatting
+black==23.11.0
+flake8==6.1.0
+mypy==1.7.1
+
+# Jupyter and Development
+ipykernel>=6.0.0
+jupyter>=1.0.0
+
+# Utilities
+python-multipart==0.0.6
+python-dotenv==1.0.0
+
+# Optional: For better performance
+numba>=0.56.0
+
+# ===========================================
+# INSTALLATION INSTRUCTIONS:
+# ===========================================
+# 1. Create virtual environment: python -m venv .venv
+# 2. Activate virtual environment: .venv\Scripts\activate (Windows) or source .venv/bin/activate (Linux/Mac)
+# 3. Install requirements: pip install -r requirements.txt
+# 4. Run the project: python scripts/laptop_price_prediction.py
+# 5. Run MLOps pipeline: python mlops_version/train_pipeline.py
+# ===========================================
