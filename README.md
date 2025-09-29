@@ -1,107 +1,161 @@
-# 🚀 Laptop Price Prediction - MLOps Pipeline
+# Laptop Price Prediction - MLOps Pipeline
 
-A comprehensive **Machine Learning Operations (MLOps)** project that demonstrates end-to-end model development, validation, packaging, and deployment for laptop price prediction. This project showcases modern MLOps practices including containerization, API development, experiment tracking, and cloud deployment readiness.
+This project demonstrates a complete MLOps pipeline for laptop price prediction using MLflow, FastAPI, and CI/CD. It covers the full machine learning lifecycle from data processing to model deployment.
 
 ## 📊 Dataset
 
-The project uses the **Laptop Price Prediction** dataset from Kaggle:
-- **Source**: [https://www.kaggle.com/datasets/arnabchaki/laptop-price-prediction](https://www.kaggle.com/datasets/arnabchaki/laptop-price-prediction)
-- **Features**: 13 laptop specifications including brand, RAM, storage, display, etc.
-- **Target**: Price prediction in USD
-- **Size**: ~1,300 laptop records
+**Source**: [Kaggle - Laptop Price Prediction Dataset](https://www.kaggle.com/datasets/rajkumarl/laptop-price-prediction)
 
-## 🏗️ Project Structure
+**Features**: 13 features including Company, Type, Screen Size, RAM, Storage, CPU, GPU, and more
+**Size**: 1,274 laptop records
+**Target**: Price prediction (regression task)
+
+The dataset is already included in `mlops_version/data/laptop_data_combined.csv` and has been preprocessed for optimal model performance.
+
+## 📁 Project Structure
 
 ```
 laptop_price/
-├── 📁 mlops_version/                 # MLOps pipeline
-│   ├── 📁 data/                      # Source data files
-│   │   └── laptop_data_combined.csv  # Combined dataset
-│   ├── 📁 models/                    # Trained models (.joblib)
-│   ├── 📁 tests/                     # Unit tests
-│   ├── 📁 mlruns/                    # MLflow experiments
-│   ├── config.py                     # Configuration settings
-│   ├── data_processing.py            # Data preprocessing pipeline
-│   ├── model_training.py             # Model training with MLflow
-│   ├── model_validation.py           # Model evaluation
-│   ├── fastapi_app.py                # REST API service
-│   ├── train_pipeline.py             # End-to-end training pipeline
-│   ├── test_api.py                   # API testing script
-│   ├── Dockerfile                    # Container configuration
-│   ├── docker-compose.yml            # Multi-service orchestration
-│   └── requirements.txt              # Python dependencies
-├── 📁 test_scripts/                  # Quick testing & learning
-│   ├── laptop_price_prediction.py    # Complete ML pipeline
-│   ├── inference.py                  # Model inference interface
-│   ├── model.pkl                     # Trained model (generated)
-│   ├── ct.pkl                        # Preprocessor (generated)
-│   ├── df.pkl                        # Processed data (generated)
-│   └── data_splits.pkl               # Data splits (generated)
-├── requirements.txt                  # Root dependencies
-└── README.md                         # This file
+├── README.md                    # This file - complete project documentation
+├── .gitignore                   # Git ignore rules
+├── requirements.txt             # Python dependencies
+├── mlops_version/               # MLOps pipeline (production-ready)
+│   ├── data/                    # Data storage
+│   ├── models/                  # Trained model artifacts
+│   ├── mlruns/                  # MLflow experiment tracking
+│   ├── validation_reports/      # Model validation reports
+│   ├── validation_plots/        # Validation visualizations
+│   ├── tests/                   # Unit tests
+│   ├── .github/workflows/       # CI/CD pipeline
+│   ├── config.py               # Configuration settings
+│   ├── data_processing.py      # Data processing pipeline
+│   ├── model_training.py       # Model training with MLflow
+│   ├── model_validation.py     # Model validation and evaluation
+│   ├── fastapi_app.py          # FastAPI web service
+│   ├── train_pipeline.py       # Complete training pipeline
+│   ├── Dockerfile              # Docker configuration
+│   ├── docker-compose.yml      # Docker orchestration
+│   └── requirements.txt        # MLOps dependencies
+└── test_scripts/               # Quick testing and learning
+    ├── laptop_price_prediction.py  # Standalone training script
+    ├── inference.py            # Inference script
+    ├── model.pkl              # Trained model
+    ├── ct.pkl                 # Preprocessor
+    ├── df.pkl                 # Reference data
+    └── data_splits.pkl        # Train/val/test splits
 ```
 
-## 🎯 MLOps Features
+## 🚀 Features
 
-### **1. Model Development**
-- **Data Preprocessing**: Automated cleaning and feature engineering
-- **Feature Engineering**: PPI calculation, memory type indicators, brand categorization
-- **Multiple Algorithms**: Linear Regression, Random Forest, XGBoost, SVM, Gradient Boosting
-- **Hyperparameter Tuning**: Automated optimization using RandomizedSearchCV
+### Step 2: Model Development
+- **Data Processing**: Automated data cleaning and feature engineering
+- **Model Training**: Multiple ML algorithms with hyperparameter tuning
+- **Experiment Tracking**: MLflow integration for logging experiments
+- **Data Validation**: Pandera schema validation
 
-### **2. Model Validation**
-- **Cross-validation**: 5-fold cross-validation for robust evaluation
-- **Performance Metrics**: R² Score, RMSE, MAE
-- **Data Splitting**: 60/20/20 train/validation/test split
-- **Validation Reports**: Comprehensive performance analysis
+### Step 3: Validation
+- **Model Evaluation**: Comprehensive metrics (R2, RMSE, MAE, MAPE)
+- **Cross-Validation**: K-fold cross-validation
+- **Validation Reports**: Automated report generation
+- **Visualization**: Prediction vs actual plots
 
-### **3. Model Packaging**
-- **MLflow Integration**: Experiment tracking and model registry
-- **Model Versioning**: Automatic versioning of trained models
-- **Artifact Storage**: Model artifacts, metrics, and parameters
-- **Reproducibility**: Complete experiment tracking
+### Step 4: Packaging
+- **Model Artifacts**: Serialized models and preprocessors
+- **MLflow Registry**: Model versioning and metadata
+- **Artifact Storage**: Organized model storage
 
-### **4. Model Deployment**
-- **FastAPI Service**: RESTful API for real-time predictions
-- **Docker Containerization**: Production-ready containers
-- **Health Monitoring**: Built-in health checks and monitoring
-- **Batch Processing**: Support for single and batch predictions
+### Step 5: Deployment
+- **FastAPI Service**: RESTful API for predictions
+- **Docker Support**: Containerized deployment
+- **Health Checks**: API monitoring endpoints
+- **Batch Processing**: Multiple prediction support
 
-## 🐳 Docker & Containerization
+## 🛠️ Installation
 
-### **Docker Services**
-- **FastAPI API**: Containerized prediction service (Port 8000)
-- **MLflow UI**: Experiment tracking interface (Port 5000)
-- **Volume Mounting**: Persistent data and model storage
-- **Health Checks**: Automatic service monitoring
-
-### **Quick Start with Docker**
+1. **Clone the repository**
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd laptop_price
+git clone https://github.com/drakegeo/laptop-price-prediction-mlops.git
+cd laptop-price-prediction-mlops
+```
 
-# Start all services
+2. **Create virtual environment**
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
+
+3. **Install dependencies**
+```bash
+pip install -r requirements.txt
+```
+
+4. **Data is already included**
+The dataset is already included in `mlops_version/data/laptop_data_combined.csv`
+
+## 🏃‍♂️ Quick Start
+
+### Option 1: MLOps Pipeline (Full Production)
+```bash
 cd mlops_version
-docker-compose up --build
-
-# Access services
-# API: http://localhost:8000
-# MLflow UI: http://localhost:5000
+python train_pipeline.py
 ```
 
-## 🚀 FastAPI REST API
+This will:
+- Process and validate the data
+- Train multiple ML models
+- Perform hyperparameter tuning
+- Validate model performance
+- Save model artifacts
+- Log everything to MLflow
 
-### **Endpoints**
-- `GET /` - API information
-- `GET /health` - Health check
-- `GET /model_info` - Model details
-- `POST /predict` - Single prediction
-- `POST /batch_predict` - Batch predictions
-
-### **API Usage**
+### Option 2: Test Scripts (Quick Testing & Learning)
 ```bash
-# Test the API
+cd test_scripts
+python laptop_price_prediction.py
+```
+
+This will:
+- Train a model quickly
+- Save model files locally
+- Test inference functionality
+
+### Start the API Service
+```bash
+cd mlops_version
+python fastapi_app.py
+```
+
+The API will be available at `http://localhost:8000`
+
+## 📚 Test Scripts Folder
+
+The `test_scripts/` folder contains simplified scripts for quick testing and learning:
+
+### What's Included:
+- **`laptop_price_prediction.py`**: Standalone training script with all features
+- **`inference.py`**: Script for making predictions with trained models
+- **Generated files**: `model.pkl`, `ct.pkl`, `df.pkl`, `data_splits.pkl`
+
+### When to Use:
+- **Learning**: Understanding the ML pipeline step by step
+- **Quick Testing**: Fast model training without MLOps overhead
+- **Development**: Testing new features before MLOps integration
+- **Portfolio**: Demonstrating ML skills without complex infrastructure
+
+### Workflow:
+1. Run `python laptop_price_prediction.py` to train and save models
+2. Run `python inference.py` to test predictions
+3. Use the generated `.pkl` files for inference in other projects
+
+### 3. Test the API
+```bash
+# Health check
+curl http://localhost:8000/health
+
+# Get model info
+curl http://localhost:8000/model_info
+
+# Make a prediction
 curl -X POST "http://localhost:8000/predict" \
   -H "Content-Type: application/json" \
   -d '{
@@ -113,410 +167,155 @@ curl -X POST "http://localhost:8000/predict" \
     "Weight": 1.37,
     "Touchscreen": 0,
     "Ips": 1,
-    "ppi": 226.98,
-    "cpu_Brand": "Intel",
+    "ppi": 226.0,
+    "cpu_Brand": "Intel Core i5",
     "HDD": 0,
     "SSD": 128,
     "Gpu_Brand": "Intel"
   }'
 ```
 
-### **Interactive API Documentation**
-- **Swagger UI**: http://localhost:8000/docs
-- **ReDoc**: http://localhost:8000/redoc
+## 📊 MLflow Integration
 
-## 📈 Model Performance
-
-### **Best Model: XGBoost Regressor**
-- **R² Score**: 0.89
-- **RMSE**: 0.22
-- **Response Time**: ~2 seconds per prediction
-- **Confidence**: High for realistic price ranges
-
-### **Feature Importance**
-1. **RAM** - Most important factor
-2. **SSD Storage** - Significant impact on price
-3. **Company Brand** - Brand premium effect
-4. **Display Features** - Touchscreen, IPS, PPI
-5. **CPU Brand** - Performance tier indicator
-
-## 🚀 Quick Start
-
-### **Option 1: MLOps Pipeline (Full Production)**
+### View Experiments
 ```bash
-# Clone and setup
-git clone <repository-url>
-cd laptop_price
-python -m venv .venv
-.venv\Scripts\activate  # Windows
-pip install -r mlops_version\requirements.txt
+# Start MLflow UI
+mlflow ui
 
-# Run MLOps pipeline
-cd mlops_version
-python train_pipeline.py
-python fastapi_app.py
-
-# Access API: http://localhost:8000
+# Open browser to http://localhost:5000
 ```
 
-### **Option 2: Test Scripts (Quick Testing & Learning)**
-```bash
-# Clone and setup
-git clone <repository-url>
-cd laptop_price/test_scripts
-
-# Run training (generates model files)
-python laptop_price_prediction.py
-
-# Test inference (uses generated models)
-python inference.py
-```
-
-**Perfect for:**
-- 🎓 **Learning** the ML pipeline step-by-step
-- 🧪 **Quick testing** without MLOps complexity
-- 🔍 **Understanding** data processing and model training
-- 📊 **Exploring** the dataset and features
-
-## 🛠️ Installation & Setup
-
-### **Prerequisites**
-- Python 3.9+
-- Docker & Docker Compose
-- Git
-
-### **Local Development**
-
-#### **Option 1: MLOps Pipeline (Recommended)**
-```bash
-# 1. Clone repository
-git clone <repository-url>
-cd laptop_price
-
-# 2. Create virtual environment
-python -m venv .venv
-source .venv/bin/activate  # Linux/Mac
-# or
-.venv\Scripts\activate     # Windows
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Run MLOps training pipeline
-cd mlops_version
-python train_pipeline.py
-
-# 5. Start API service
-python fastapi_app.py
-```
-
-#### **Option 2: Test Scripts (Standalone)**
-```bash
-# 1. Navigate to test scripts
-cd test_scripts
-
-# 2. Run training script
-python laptop_price_prediction.py
-
-# 3. Test inference
-python inference.py
-```
-
-### **Docker Deployment**
-```bash
-# Build and run with Docker Compose
-cd mlops_version
-docker-compose up --build
-
-# Run individual containers
-docker build -t laptop-price-api .
-docker run -p 8000:8000 laptop-price-api
-```
+### Key Features
+- **Experiment Tracking**: All training runs logged
+- **Model Registry**: Versioned model storage
+- **Artifact Storage**: Model files and reports
+- **Metrics Logging**: Training and validation metrics
+- **Parameter Tracking**: Hyperparameters and configuration
 
 ## 🧪 Testing
 
-### **API Testing**
+### Run Tests
 ```bash
-# Run comprehensive API tests
-cd mlops_version
-python test_api.py
+# Run all tests
+pytest
+
+# Run with coverage
+pytest --cov=. --cov-report=html
+
+# Run specific test file
+pytest tests/test_data_processing.py
 ```
 
-### **Unit Tests**
-```bash
-# Run unit tests
-cd mlops_version
-python -m pytest tests/
-```
+### Test Coverage
+- Data processing pipeline
+- Model training functionality
+- API endpoints
+- Data validation
 
-### **Test Scripts Verification**
-```bash
-# Test the reorganized structure
-cd test_scripts
-python -c "
-from laptop_price_prediction import LaptopPricePredictor
-from inference import LaptopPriceInference
-print('✅ All imports working correctly!')
-"
-```
+## 🔄 CI/CD Pipeline
 
-## ☁️ Cloud Deployment
+The project includes a GitHub Actions workflow (`.github/workflows/ci_cd.yml`) that:
 
-### **Azure Deployment Ready**
-This project is designed for easy deployment on Azure platforms:
+1. **Testing**: Runs unit tests, linting, and type checking
+2. **Training**: Trains models on main branch pushes
+3. **Validation**: Validates model performance
+4. **Packaging**: Creates model artifacts
+5. **Deployment**: Deploys to staging and production
 
-#### **Azure Container Instances (ACI)**
-```bash
-# Deploy to Azure Container Instances
-az container create \
-  --resource-group myResourceGroup \
-  --name laptop-price-api \
-  --image <your-registry>/laptop-price-api:latest \
-  --ports 8000 \
-  --environment-variables MLFLOW_TRACKING_URI=sqlite:///mlflow.db
-```
+### Workflow Triggers
+- Push to `main` branch
+- Pull requests to `main` branch
+- Manual workflow dispatch
 
-#### **Azure Kubernetes Service (AKS)**
-```yaml
-# kubernetes-deployment.yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: laptop-price-api
-spec:
-  replicas: 3
-  selector:
-    matchLabels:
-      app: laptop-price-api
-  template:
-    metadata:
-      labels:
-        app: laptop-price-api
-    spec:
-      containers:
-      - name: api
-        image: <your-registry>/laptop-price-api:latest
-        ports:
-        - containerPort: 8000
-        env:
-        - name: MLFLOW_TRACKING_URI
-          value: "sqlite:///mlflow.db"
-```
+## 📈 Model Performance
 
-#### **Azure DevOps CI/CD Pipeline**
-```yaml
-# azure-pipelines.yml
-trigger:
-- main
+The pipeline trains and evaluates multiple models:
 
-pool:
-  vmImage: 'ubuntu-latest'
+- **Linear Regression**: Baseline model
+- **Random Forest**: Ensemble method
+- **Gradient Boosting**: Sequential learning
+- **XGBoost**: Optimized gradient boosting
+- **SVR**: Support Vector Regression
+- **K-Nearest Neighbors**: Instance-based learning
 
-stages:
-- stage: Build
-  jobs:
-  - job: BuildAndTest
-    steps:
-    - task: Docker@2
-      inputs:
-        command: 'build'
-        dockerfile: 'mlops_version/Dockerfile'
-        tags: '$(Build.BuildId)'
-    
-    - task: Docker@2
-      inputs:
-        command: 'push'
-        tags: '$(Build.BuildId)'
-
-- stage: Deploy
-  jobs:
-  - deployment: DeployToAzure
-    environment: 'production'
-    strategy:
-      runOnce:
-        deploy:
-          steps:
-          - task: AzureContainerInstances@0
-            inputs:
-              azureSubscription: '$(azureServiceConnection)'
-              resourceGroupName: '$(resourceGroupName)'
-              location: '$(location)'
-              imageName: '$(Build.BuildId)'
-```
-
-### **GitHub Actions CI/CD**
-```yaml
-# .github/workflows/deploy.yml
-name: Deploy to Azure
-on:
-  push:
-    branches: [main]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v2
-    
-    - name: Build Docker image
-      run: docker build -t laptop-price-api ./mlops_version
-    
-    - name: Deploy to Azure
-      uses: azure/container-instances-deploy@v1
-      with:
-        resource-group: ${{ secrets.AZURE_RG }}
-        dns-name-label: laptop-price-api
-        image: laptop-price-api:latest
-        name: laptop-price-api
-        ports: 8000
-```
-
-## 📋 Requirements
-
-### **Python Dependencies**
-All dependencies are specified in `requirements.txt`:
-- **Core ML**: scikit-learn, xgboost, pandas, numpy
-- **API**: fastapi, uvicorn, pydantic
-- **MLOps**: mlflow, docker
-- **Testing**: pytest, requests
-- **Visualization**: matplotlib, seaborn
-
-### **System Requirements**
-- **Python**: 3.9+
-- **Memory**: 4GB+ RAM
-- **Storage**: 2GB+ free space
-- **Docker**: 20.10+ (for containerization)
+### Expected Performance
+- **R2 Score**: 0.85+ (85%+ accuracy)
+- **RMSE**: < 0.3 (log scale)
+- **MAPE**: < 25% (mean absolute percentage error)
 
 ## 🔧 Configuration
 
-### **Environment Variables**
-```bash
-# MLflow Configuration
-MLFLOW_TRACKING_URI=sqlite:///mlflow.db
-MLFLOW_DEFAULT_ARTIFACT_ROOT=./mlruns
+Edit `config.py` to customize:
 
-# API Configuration
-PYTHONPATH=/app
+- Data paths
+- Model parameters
+- API settings
+- MLflow configuration
+
+## 📝 API Documentation
+
+Once the API is running, visit:
+- **Swagger UI**: `http://localhost:8000/docs`
+- **ReDoc**: `http://localhost:8000/redoc`
+
+### API Endpoints
+
+- `GET /` - API information
+- `GET /health` - Health check
+- `GET /model_info` - Model information
+- `POST /predict` - Single prediction
+- `POST /batch_predict` - Batch predictions
+
+## 🚀 Deployment
+
+### Docker Deployment
+```bash
+# Build image
+docker build -t laptop-price-api .
+
+# Run container
+docker run -p 8000:8000 laptop-price-api
 ```
 
-### **Model Configuration**
-- **Target Variable**: Log-transformed price
-- **Feature Scaling**: StandardScaler
-- **Categorical Encoding**: OrdinalEncoder
-- **Validation Split**: 60/20/20
+### Production Considerations
+- Use environment variables for configuration
+- Implement proper logging and monitoring
+- Set up load balancing for high availability
+- Configure auto-scaling based on demand
+- Implement model monitoring and drift detection
 
-## 📊 Data Features
+## 🔍 Monitoring and Observability
 
-| Feature | Type | Description |
-|---------|------|-------------|
-| Company | Categorical | Laptop manufacturer |
-| TypeName | Categorical | Laptop type (Ultrabook, Gaming, etc.) |
-| Inches | Numerical | Screen size in inches |
-| Ram | Numerical | RAM in GB |
-| OpSys | Categorical | Operating System |
-| Weight | Numerical | Weight in kg |
-| Touchscreen | Binary | Touchscreen capability (0/1) |
-| Ips | Binary | IPS display (0/1) |
-| ppi | Numerical | Pixels per inch |
-| cpu_Brand | Categorical | CPU brand and type |
-| HDD | Numerical | HDD storage in GB |
-| SSD | Numerical | SSD storage in GB |
-| Gpu_Brand | Categorical | Graphics card brand |
-
-## 📁 Data Organization
-
-### **Clean Repository Structure**
-The project follows a clean data organization pattern:
-
-- **`mlops_version/data/`**: Single source of truth for raw data
-- **`test_scripts/`**: Contains all generated model files (`.pkl`) and test scripts
-- **No Data Duplication**: Data is stored once and referenced by all components
-
-### **File Locations**
-- **Source Data**: `mlops_version/data/laptop_data_combined.csv`
-- **Generated Models**: `test_scripts/*.pkl` (model.pkl, ct.pkl, df.pkl, data_splits.pkl)
-- **MLflow Models**: `mlops_version/models/*.joblib` (production models)
-- **Test Scripts**: `test_scripts/laptop_price_prediction.py`, `test_scripts/inference.py`
-
-## 🧪 Test Scripts Folder
-
-### **What's in `test_scripts/`?**
-The `test_scripts/` folder contains everything needed for **quick testing and learning**:
-
-#### **📄 Scripts:**
-- **`laptop_price_prediction.py`** - Complete ML pipeline (training, validation, saving)
-- **`inference.py`** - Clean inference interface for predictions
-
-#### **📦 Generated Files (after running training):**
-- **`model.pkl`** - Trained model (XGBoost with hyperparameter tuning)
-- **`ct.pkl`** - Column transformer (preprocessing pipeline)
-- **`df.pkl`** - Processed dataset (for reference)
-- **`data_splits.pkl`** - Train/validation/test splits
-
-### **🎯 When to Use Test Scripts:**
-- **First-time users** - Learn the ML pipeline step-by-step
-- **Quick experiments** - Test without MLOps complexity
-- **Educational purposes** - Understand data processing and model training
-- **Rapid prototyping** - Fast iteration and testing
-- **Before MLOps** - Validate your approach before full pipeline
-
-### **🚀 Test Scripts Workflow:**
-```bash
-# 1. Navigate to test scripts
-cd test_scripts
-
-# 2. Run complete training pipeline
-python laptop_price_prediction.py
-# This will:
-#   - Load data from ../mlops_version/data/
-#   - Clean and preprocess data
-#   - Train multiple models
-#   - Perform hyperparameter tuning
-#   - Save models as .pkl files
-#   - Generate validation reports
-
-# 3. Test inference
-python inference.py
-# This will:
-#   - Load the trained models
-#   - Make sample predictions
-#   - Show model performance metrics
-```
-
-### **📊 What You'll See:**
-- **Data Analysis**: EDA plots and statistics
-- **Model Comparison**: Performance of different algorithms
-- **Hyperparameter Tuning**: Optimized model parameters
-- **Validation Results**: R² score, RMSE, feature importance
-- **Sample Predictions**: Real laptop price predictions
-
-## 🎯 Use Cases
-
-- **E-commerce**: Price estimation for online laptop sales
-- **Market Research**: Understanding laptop pricing factors
-- **Retail**: Inventory pricing and valuation
-- **Consumer**: Price comparison and budget planning
-- **Education**: MLOps learning and demonstration
+- **MLflow**: Experiment tracking and model registry
+- **FastAPI**: Built-in API documentation and health checks
+- **Logging**: Structured logging throughout the pipeline
+- **Metrics**: Performance metrics and validation reports
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+2. Create a feature branch
+3. Make your changes
+4. Add tests for new functionality
+5. Run the test suite
+6. Submit a pull request
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
-## 🙏 Acknowledgments
+## 🎯 Interview Positioning
 
-- **Dataset**: [Kaggle Laptop Price Prediction](https://www.kaggle.com/datasets/arnabchaki/laptop-price-prediction)
-- **MLOps Tools**: MLflow, FastAPI, Docker
-- **Cloud Platforms**: Azure, AWS, GCP ready
+This MLOps pipeline demonstrates:
 
----
+- **Model Development**: Complete ML workflow with proper data handling
+- **Validation**: Comprehensive model evaluation and testing
+- **Packaging**: Proper model serialization and artifact management
+- **Deployment**: Production-ready API service
+- **CI/CD**: Automated testing, training, and deployment pipeline
 
-**🚀 Ready for production deployment with modern MLOps practices!**
-
+The same structure can be extended to cloud platforms such as:
+- **Azure ML**: For model training and deployment
+- **Google Cloud AI Platform**: For MLOps orchestration
+- **AWS SageMaker**: For end-to-end ML pipeline
+- **Kubernetes**: For container orchestration and scaling
