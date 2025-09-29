@@ -4,7 +4,7 @@ This project demonstrates a complete MLOps pipeline for laptop price prediction 
 
 ## 📊 Dataset
 
-**Source**: [Kaggle - Laptop Price Prediction Dataset](https://www.kaggle.com/datasets/rajkumarl/laptop-price-prediction)
+**Source**: [Kaggle - Laptop Price Prediction Dataset](https://www.kaggle.com/datasets/arnabchaki/laptop-price-prediction)
 
 **Features**: 13 features including Company, Type, Screen Size, RAM, Storage, CPU, GPU, and more
 **Size**: 1,274 laptop records
@@ -86,7 +86,7 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 3. **Install dependencies**
 ```bash
-pip install -r requirements.txt
+pip install -r ./mpols_version/requirements.txt
 ```
 
 4. **Data is already included**
